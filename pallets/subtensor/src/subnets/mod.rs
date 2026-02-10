@@ -1,4 +1,5 @@
 use super::*;
+pub mod governance;
 pub mod leasing;
 pub mod mechanism;
 pub mod registration;

@@ -375,6 +375,12 @@ pub mod pallet {
         0
     }
 
+    /// Default value for zero U96F32.
+    #[pallet::type_value]
+    pub fn DefaultZeroU96F32<T: Config>() -> U96F32 {
+        U96F32::saturating_from_num(0)
+    }
+
     /// Default value for zero.
     #[pallet::type_value]
     pub fn DefaultZeroI64<T: Config>() -> i64 {
@@ -1225,7 +1231,7 @@ pub mod pallet {
     /// ==================
     /// ==== Coinbase ====
     /// ==================
-    /// --- ITEM ( global_block_emission )    
+    /// --- ITEM ( global_block_emission )
     #[pallet::storage]
     pub type BlockEmission<T> = StorageValue<_, u64, ValueQuery, DefaultBlockEmission<T>>;
 
@@ -1265,7 +1271,7 @@ pub mod pallet {
     #[pallet::storage]
     pub type TotalStake<T> = StorageValue<_, TaoCurrency, ValueQuery, DefaultZeroTao<T>>;
 
-    /// --- ITEM ( moving_alpha ) -- subnet moving alpha.         
+    /// --- ITEM ( moving_alpha ) -- subnet moving alpha.
     #[pallet::storage]
     pub type SubnetMovingAlpha<T> = StorageValue<_, I96F32, ValueQuery, DefaultMovingAlpha<T>>;
 
@@ -2399,6 +2405,24 @@ pub mod pallet {
     #[pallet::storage]
     pub type MechanismEmissionSplit<T: Config> =
         StorageMap<_, Twox64Concat, NetUid, Vec<u16>, OptionQuery>;
+
+    /// --- DMAP ( netuid, hotkey ) --> Root emission votes
+    #[pallet::storage]
+    pub type RootEmissionVotes<T: Config> = StorageDoubleMap<
+        _,
+        Twox64Concat,
+        NetUid,
+        Blake2_128Concat,
+        T::AccountId,
+        bool,
+        ValueQuery,
+        DefaultFalse<T>,
+    >;
+
+    /// --- ITEM ( root_emission_vote_threshold )
+    #[pallet::storage]
+    pub type RootEmissionVoteThreshold<T: Config> =
+        StorageValue<_, U96F32, ValueQuery, DefaultZeroU96F32<T>>;
 
     /// ==================
     /// ==== Genesis =====

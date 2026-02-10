@@ -528,5 +528,14 @@ mod events {
             /// Alpha burned
             alpha: AlphaCurrency,
         },
+
+        /// Root emission vote has been set.
+        RootEmissionVoteSet {
+            netuid: NetUid,
+            hotkey: T::AccountId,
+            vote: bool,
+        },
+        /// Root emission vote threshold has been set.
+        RootEmissionVoteThresholdSet { threshold: U96F32 },
     }
 }
