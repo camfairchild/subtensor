@@ -33,6 +33,7 @@ impl<T: Config> Pallet<T> {
         netuid: Option<NetUid>,
         keep_stake: bool,
     ) -> DispatchResultWithPostInfo {
+        return Err(Error::<T>::DisabledTemporarily);
         // 1. Ensure the origin is signed and get the coldkey
         let coldkey = ensure_signed(origin)?;
 
